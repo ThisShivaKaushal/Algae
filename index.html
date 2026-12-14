@@ -7,9 +7,15 @@
 </head>
 
 <body>
-    <button onclick="browser.back()">back</button>
-    <button onclick="browser.forward()">forward</button>
-    <button onclick="browser.reload()">Reload</button>
+    <button onclick="browser.back()" title="back">
+        <img src="icons/arrow_back.svg" alt="back">
+    </button>
+    <button onclick="browser.forward()" title="forward">
+        <img src="icons/arrow_forward.svg" alt="forward">
+    </button>
+    <button onclick="browser.reload()" title="reload ">
+        <img src="icons/reload.svg" alt="reload">
+    </button>
     <input id="address" style="flex:1" placeholder="Search or type a URL">
     <script>
         const address = document.getElementById('address');
