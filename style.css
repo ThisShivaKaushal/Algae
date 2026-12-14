@@ -1,0 +1,36 @@
+body {
+    margin: 0;
+    height: 50px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #1f2022;
+    font-family: "Segoe UI", sans-serif;
+}
+
+button {
+    background: none;
+    border: none;
+    color: #ddd;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #35363a;
+}
+
+#address {
+    padding: 8px 14px;
+    background: #2a2b2e;
+    color: #eee;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+}
+
+#address:focus {
+    box-shadow: 0 0 0 1px #ff5a4f;
+}
