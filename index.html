@@ -1,0 +1,14 @@
+<body>
+    <button onclick="browser.back()">back</button>
+    <button onclick="browser.forward()">forward</button>
+    <button onclick="browser.reload()">Reload</button>
+    <input id="address" style="flex:1" placeholder="Search or type a URL">
+    <script>
+        const address = document.getElementById('address');
+        address.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') browser.go(address.value.trim());
+
+        });
+        browser.onURL((url) => address.value = url);
+    </script>
+</body>
