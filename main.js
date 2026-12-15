@@ -25,14 +25,15 @@ app.whenReady().then(() => {
     win.on('resize', layout);
 
     const web = page.webContents;
-    web.on('did-navigate', (e, url) => bar.webContents.send('url', url));
+    web.on('did-navigate', (e, url) => bar.webContents.send('url', url.startsWith('file:') ? '' : url));
     ipcMain.on('go', (e, text) => web.loadURL(toURL(text)).catch(() => { }));
     ipcMain.on('back', () => web.navigationHistory.goBack());
     ipcMain.on('forward', () => web.navigationHistory.goForward());
     ipcMain.on('reload', () => web.reload());
 
+
     bar.webContents.loadFile('index.html');
-    web.loadURL('https://duckduckgo.com');
+    web.loadFile('home/home.html');
 });
 
 app.on('window-all-closed', () => app.quit());

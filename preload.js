@@ -5,4 +5,5 @@ contextBridge.exposeInMainWorld('browser', {
     back: () => ipcRenderer.send('back'),
     forward: () => ipcRenderer.send('forward'),
     reload: () => ipcRenderer.send('reload'),
+    onURL: (show) => ipcRenderer.on('url', (e, url) => show(url)),
 });
