@@ -25,6 +25,7 @@ app.whenReady().then(() => {
     win.on('resize', layout);
 
     const web = page.webContents;
+    web.openDevTools({ mode: 'detach' });
     web.on('did-navigate', (e, url) => bar.webContents.send('url', url.startsWith('file:') ? '' : url));
     ipcMain.on('go', (e, text) => web.loadURL(toURL(text)).catch(() => { }));
     ipcMain.on('back', () => web.navigationHistory.goBack());
