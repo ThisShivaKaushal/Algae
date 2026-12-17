@@ -6,4 +6,8 @@ contextBridge.exposeInMainWorld('browser', {
     forward: () => ipcRenderer.send('forward'),
     reload: () => ipcRenderer.send('reload'),
     onURL: (show) => ipcRenderer.on('url', (e, url) => show(url)),
+    newTab: () => ipcRenderer.send('new-tab'),
+    switchTab: (id) => ipcRenderer.send('switch-tab', id),
+    closeTab: (id) => ipcRenderer.send('close-tab', id),
+    onTabs: (show) => ipcRenderer.on('tabs', (e, list, active) => show(list, active))
 });

@@ -1,12 +1,24 @@
 body {
     margin: 0;
-    height: 50px;
+    height: 90px;
+    background: #1f2022;
+    font-family: "Segoe UI", sans-serif;
+}
+
+#tabs {
+    height: 40px;
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
     padding: 0 10px;
+}
+
+#toolbar {
+    height: 50px;
     display: flex;
     align-items: center;
     gap: 8px;
-    background: #1f2022;
-    font-family: "Segoe UI", sans-serif;
+    padding: 0 10px;
 }
 
 button {
@@ -23,16 +35,36 @@ button:hover {
 }
 
 #address {
-    padding: 8px 14px;
-    background: #2a2b2e;
-    color: #eee;
-    border: none;
-    border-radius: 8px;
-    outline: none;
+    flex: 1;
+
 }
 
-#address:focus {
-    box-shadow: 0 0 0 1px #ff5a4f;
+.tab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 170px;
+    padding: 6px 6px 6px 12px;
+    color: #aaa;
+    font-size: 13px;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+}
+
+.tab span {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.tab.active {
+    background: #2a2b2e;
+    color: white;
+}
+
+.tab button {
+    padding: 0 6px;
 }
 
 button img {
