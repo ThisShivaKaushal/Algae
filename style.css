@@ -71,3 +71,19 @@ button img {
     width: 20px;
     height: 20px;
 }
+
+#bookmarks {
+    height: 30px;
+    display: flex;
+    gap: 4px;
+    padding: 0 10px;
+    overflow: hidden;
+    font-size: 13px;
+}
+
+#bookmarks button {
+    max-width: 140px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}

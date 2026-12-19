@@ -1,11 +1,12 @@
 const { app, BaseWindow, WebContentsView, ipcMain } = require('electron');
 const path = require('path');
 
-const barHeight = 90;
+const barHeight = 120;
 let win, bar;
 let tabs = [];
 let activeId = null;
 let nextId = 1;
+let barFull = false;
 
 function toURL(text) {
     if (/^https?:\/\//i.test(text)) return text;
@@ -19,7 +20,7 @@ function current() {
 
 function layout() {
     const { width, height } = win.getContentBounds();
-    bar.setBounds({ x: 0, y: 0, width, height: barHeight });
+    bar.setBounds({ x: 0, y: 0, width, height: barFull ? height : barHeight });
     tabs.forEach((t) => {
         t.view.setBounds({ x: 0, y: barHeight, width, height: height - barHeight });
     });
@@ -92,6 +93,7 @@ app.whenReady().then(() => {
     bar = new WebContentsView({
         webPreferences: { preload: path.join(__dirname, 'preload.js') }
     });
+    bar.setBackgroundColor('#00000000');
     win.contentView.addChildView(bar);
     win.on('resize', layout);
 
@@ -105,6 +107,11 @@ app.whenReady().then(() => {
     ipcMain.on('new-tab', () => newTab());
     ipcMain.on('switch-tab', (e, id) => switchTab(id));
     ipcMain.on('close-tab', (e, id) => closeTab(id));
+    ipcMain.on('bar-full', (e, full) => {
+        barFull = full;
+        if (full) win.contentView.addChildView(bar);
+        layout();
+    })
 });
 
 app.on('window-all-closed', () => app.quit());

@@ -20,6 +20,24 @@
             <img src="icons/reload.svg" alt="reload">
         </button>
         <input id="address" style="flex:1" placeholder="Search or type a URL">
+        <button id="star" title="Bookmark this Page">Bookmark</button>
+    </div>
+
+    <div id="overlay" hidden>
+        <div id="dialog">
+            <h3 id="dialog-title">Save Bookmark</h3>
+            <input id="mark-name" placeholder="name">
+            <input id="mark-url" readonly>
+            <textarea id="mark-description" placeholder="Description (optional)"></textarea>
+            <div id="dialog-buttons">
+                <button id="delete" hidden>Delete</button>
+                <button id="cancel">Cancel</button>
+                <button id="save">Save</button>
+
+            </div>
+
+        </div>
+
     </div>
     <script src="renderer.js"></script>
 </body>

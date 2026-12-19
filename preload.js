@@ -9,5 +9,6 @@ contextBridge.exposeInMainWorld('browser', {
     newTab: () => ipcRenderer.send('new-tab'),
     switchTab: (id) => ipcRenderer.send('switch-tab', id),
     closeTab: (id) => ipcRenderer.send('close-tab', id),
-    onTabs: (show) => ipcRenderer.on('tabs', (e, list, active) => show(list, active))
+    onTabs: (show) => ipcRenderer.on('tabs', (e, list, active) => show(list, active)),
+    barFull: (full) => ipcRenderer.send('bar-full', full),
 });
