@@ -161,3 +161,8 @@ button img {
 #bookmarks {
     background: #1f2022;
 }
+
+#star-icon {
+    filter: invert(75%) sepia(80%);
+
+}

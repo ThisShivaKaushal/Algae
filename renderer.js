@@ -42,6 +42,8 @@ browser.onTabs((list, activeId) => {
 
 // bookmark stuff :D, I forgot it,
 
+const staricon = document.getElementById('star-icon')
+
 const star = document.getElementById('star');
 const bookmarksBox = document.getElementById('bookmarks');
 
@@ -73,11 +75,12 @@ function iconFor(url) {
 
 function updateStar() {
     const saved = bookmarks.some((mark) => mark.url === address.value.trim());
-    star.textContent = saved ? 'saved' : 'unsaved'
+    staricon.src = saved ? 'icons/saved_star.svg' : 'icons/unsaved_star.svg'
 }
 
 function saveBookmarks() {
     localStorage.setItem('bookmarks', JSON.stringify(bookmarks));
+    updateStar();
     showBookmarks();
 }
 
@@ -119,6 +122,7 @@ function openDialog(mark, index) {
     deletebutton.hidden = index === -1;
 
     overlay.hidden = false;
+    overlay.style.display = 'flex';
     browser.barFull(true);
     nameBox.focus();
     nameBox.select();
@@ -126,6 +130,7 @@ function openDialog(mark, index) {
 
 function closeDialog() {
     overlay.hidden = true;
+    overlay.style.display = 'none'
     browser.barFull(false);
 }
 
@@ -148,14 +153,16 @@ document.getElementById('save').onclick = () => {
     if (editing === -1) bookmarks.push(mark);
     else bookmarks[editing] = mark;
 
-    saveBookmarks();
     closeDialog();
+    saveBookmarks();
+
 };
 
 deletebutton.onclick = () => {
     bookmarks.splice(editing, 1);
-    saveBookmarks();
     closeDialog();
+    saveBookmarks();
+
 };
 
 document.getElementById('cancel').onclick = closeDialog;
