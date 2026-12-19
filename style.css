@@ -1,7 +1,8 @@
+html,
 body {
     margin: 0;
     height: 90px;
-    background: #1f2022;
+    background: transparent;
     font-family: "Segoe UI", sans-serif;
 }
 
@@ -72,21 +73,7 @@ button img {
     height: 20px;
 }
 
-#bookmarks {
-    height: 30px;
-    display: flex;
-    gap: 4px;
-    padding: 0 10px;
-    overflow: hidden;
-    font-size: 13px;
-}
 
-#bookmarks button {
-    max-width: 140px;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
 
 /* now adding some css stuff at bookmark */
 
@@ -96,7 +83,7 @@ button img {
     display: flex;
     justify-content: center;
     padding-top: 100px;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(0, 0, 0, 0.35);
 }
 
 #overlay[hidden] {
@@ -167,4 +154,10 @@ button img {
 #bookmarks img {
     width: 16px;
     height: 16px;
+}
+
+#tabs,
+#toolbar,
+#bookmarks {
+    background: #1f2022;
 }
