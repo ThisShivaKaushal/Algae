@@ -87,3 +87,84 @@ button img {
     white-space: nowrap;
     text-overflow: ellipsis;
 }
+
+/* now adding some css stuff at bookmark */
+
+#overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    padding-top: 100px;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+#overlay[hidden] {
+    display: none;
+}
+
+#dialog {
+    width: 320px;
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+    color: #dddddd;
+    background: #2a2b2e;
+    border-radius: 12px;
+
+}
+
+#dialog h3 {
+    margin: 0;
+    font-weight: 500;
+
+}
+
+#dialog input,
+#dialog textarea {
+    padding: 8px 10px;
+    color: #eee;
+    background: #1f2022;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+
+}
+
+#dialog textarea {
+    height: 70px;
+    resize: none;
+}
+
+#mark-url {
+    color: #888888;
+    font-size: 12px;
+
+}
+
+#dialog-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+
+}
+
+#save {
+    background: #ff5a4f;
+    color: white;
+
+}
+
+#bookmarks button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#bookmarks img {
+    width: 16px;
+    height: 16px;
+}
