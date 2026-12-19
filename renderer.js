@@ -1,6 +1,8 @@
 const address = document.getElementById('address');
 const tabsBox = document.getElementById('tabs');
 
+address.addEventListener('focus', () => address.select());
+
 
 address.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') browser.go(address.value.trim());

@@ -37,7 +37,28 @@ button:hover {
 
 #address {
     flex: 1;
+    height: 34px;
+    padding: 0 16px;
+    color: #eee;
+    font-size: 14px;
+    background: #2a2b2e;
+    border: 1px solid transparent;
+    border-radius: 17px;
+    outline: none;
 
+}
+
+#address::placeholder {
+    color: #888;
+}
+
+#address:hover {
+    background: #323336;
+}
+
+#address:focus {
+    background: #2a2b2e;
+    border-color: #ff5a4f;
 }
 
 .tab {
@@ -179,6 +200,7 @@ button img {
     margin-bottom: 4px;
 
 }
+
 
 #tabs {
     padding-right: 150px;
