@@ -22,7 +22,10 @@ browser.onTabs((list, activeId) => {
         title.textContent = tab.title;
 
         const close = document.createElement('button');
-        close.textContent = 'close';
+        const closeIcon = document.createElement('img');
+        closeIcon.src = 'icons/close.svg';
+        closeIcon.alt = 'close tab';
+        close.append(closeIcon);
 
         item.onclick = () => browser.switchTab(tab.id);
         close.onclick = (e) => {
@@ -35,7 +38,13 @@ browser.onTabs((list, activeId) => {
     });
 
     const plus = document.createElement('button');
-    plus.textContent = 'add';
+
+    const plusIcon = document.createElement('img');
+    plusIcon.src = 'icons/add.svg';
+    plusIcon.alt = 'new tab';
+    plus.title = 'new tab';
+    plus.append(plusIcon);
+
     plus.onclick = () => browser.newTab();
     tabsBox.append(plus);
 });
