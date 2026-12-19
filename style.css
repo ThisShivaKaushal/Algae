@@ -166,3 +166,26 @@ button img {
     filter: invert(75%) sepia(80%);
 
 }
+
+.tab buttton img,
+#tabs>button img {
+    width: 20px;
+    height: 20px;
+}
+
+
+#tabs>button {
+    display: flex;
+    margin-bottom: 4px;
+
+}
+
+#tabs {
+    padding-right: 150px;
+    -webkit-app-region: drag;
+}
+
+.tab,
+#tabs button {
+    -webkit-app-region: no-drag;
+}

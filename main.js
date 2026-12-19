@@ -1,4 +1,4 @@
-const { app, BaseWindow, WebContentsView, ipcMain } = require('electron');
+const { app, BaseWindow, WebContentsView, ipcMain, Menu } = require('electron');
 const path = require('path');
 
 const barHeight = 120;
@@ -89,7 +89,20 @@ function closeTab(id) {
 }
 
 app.whenReady().then(() => {
-    win = new BaseWindow({ width: 1200, height: 800 });
+    Menu.setApplicationMenu(null);
+
+    win = new BaseWindow({
+        width: 1200,
+        height: 800,
+        titleBarStyle: 'hidden',
+        titleBarOverlay: {
+            color: '#1f2022',
+            symbolColor: '#dddddd',
+            height: 40
+        }
+    });
+
+
     bar = new WebContentsView({
         webPreferences: { preload: path.join(__dirname, 'preload.js') }
     });
