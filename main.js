@@ -1,3 +1,6 @@
+if (require('electron-squirrel-startup')) process.exit(0);
+
+
 const { app, BaseWindow, WebContentsView, ipcMain, Menu } = require('electron');
 const path = require('path');
 const fs = require('fs');
