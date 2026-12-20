@@ -1,0 +1,117 @@
+html {
+    height: 100%;
+    background: #18191b;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    margin: 0;
+    width: 58px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 50px;
+    box-sizing: border-box;
+}
+
+button {
+    background: none;
+    border: none;
+    cursor: pointer;
+
+}
+
+#spaces {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.space {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ff5a4f;
+    font-size: 18px;
+    border-radius: 10px;
+}
+
+.space:hover {
+    background: #2a2b2e;
+}
+
+.space.active {
+    background: #2f3033;
+}
+
+.space img {
+    width: 20px;
+    height: 20px;
+}
+
+#add-space {
+    margin-top: 14px;
+    padding: 6px;
+    border-radius: 8px;
+
+}
+
+#add-space:hover {
+    background: #2a2b2e;
+}
+
+#add-space img {
+    width: 18px;
+    height: 18px;
+}
+
+#picker {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 58px;
+    width: 242px;
+    padding: 56px 16px 0;
+    box-sizing: border-box;
+    color: #ddd;
+    background: #2a2b2e;
+}
+
+#picker[hidden] {
+    display: none !important;
+}
+
+#picker h3 {
+    margin: 0 0 12px;
+    font-weight: 500;
+}
+
+#choices {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+#choices button {
+    padding: 10px;
+    border-radius: 10px;
+}
+
+#choices img {
+    width: 26px;
+    height: 26px;
+}
+
+#picker-cancel {
+    padding: 6px 12px;
+    color: #ddd;
+    border-radius: 6px;
+}
+
+#picker-cancel:hover {
+    background: #3a3b3f;
+}

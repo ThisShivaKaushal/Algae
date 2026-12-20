@@ -1,14 +1,15 @@
 {
   "name": "algae",
+  "productName": "Algae",
   "version": "1.0.0",
-  "description": "",
+  "description": "This is my own browser, working faster than Chrome.",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
-  "author": "",
+  "author": "Shiva",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
